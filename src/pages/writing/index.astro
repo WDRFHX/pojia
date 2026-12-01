@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { topics, topicName } from '../../data/topics';
+
+const writing = await getCollection('writing');
+const items = writing
+	.filter((e) => e.data.status === 'published')
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const topicFilter = Astro.url.searchParams.get('topic') ?? '';
+const yearFilter = Astro.url.searchParams.get('year') ?? '';
+
+const years = [...new Set(items.map((e) => e.data.date.getFullYear()))].sort(
+	(a, b) => b - a,
+);
+
+const filtered = items.filter((e) => {
+	if (topicFilter && e.data.topic !== topicFilter) return false;
+	if (yearFilter && e.data.date.getFullYear() !== Number(yearFilter)) return false;
+	return true;
+});
+---
+
+<Base
+	title="写作 — wdrfhx.dev"
+	description="研究笔记、方法讨论与项目复盘。"
+>
+	<div class="container">
+		<div class="page-head">
+			<div class="kicker">Writing</div>
+			<h1>写作</h1>
+			<p class="desc">研究笔记、方法讨论与项目复盘，按主题与年份归档。</p>
+		</div>
+
+		<section class="section">
+			<form class="filter-bar" method="get">
+				<label for="topic">主题</label>
+				<select id="topic" name="topic" onchange="this.form.submit()">
+					<option value="" selected={topicFilter === ''}>全部</option>
+					{topics.map((t) => (
+						<option value={t.id} selected={topicFilter === t.id}>{t.name}</option>
+					))}
+				</select>
+				<label for="year">年份</label>
+				<select id="year" name="year" onchange="this.form.submit()">
+					<option value="" selected={yearFilter === ''}>全部</option>
+					{years.map((y) => (
+						<option value={y} selected={yearFilter === String(y)}>{y}</option>
+					))}
+				</select>
+			</form>
+
+			{filtered.length === 0 && <p style="color: var(--text-muted)">暂无内容。</p>}
+
+			{filtered.map((e) => (
+				<a class="writing-row" href={`/writing/${e.id}/`}>
+					<div class="row-top">
+						<h3>{e.data.title}</h3>
+						<span class="badge topic">{topicName(e.data.topic)}</span>
+						<time datetime={e.data.date.toISOString()}>
+							{e.data.date.toISOString().slice(0, 10)}
+						</time>
+					</div>
+					<p>{e.data.description}</p>
+				</a>
+			))}
+		</section>
+	</div>
+</Base>

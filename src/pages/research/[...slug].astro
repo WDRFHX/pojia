@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { topicName } from '../../data/topics';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('research');
+	return entries.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+function statusLabel(s: string) {
+	return { ongoing: '进行中', completed: '已完成', archived: '已归档' }[s] ?? s;
+}
+---
+
+<Base title={`${d.title} — 研究`} description={d.description}>
+	<div class="container">
+		<div class="page-head">
+			<div class="kicker">Research Project</div>
+			<h1>{d.title}</h1>
+			<p class="desc">{d.description}</p>
+			<div class="meta-grid">
+				<div class="meta-item">
+					<div class="label">研究方向</div>
+					<div class="value">{topicName(d.topic)}</div>
+				</div>
+				<div class="meta-item">
+					<div class="label">状态</div>
+					<div class="value">{statusLabel(d.status)}</div>
+				</div>
+				<div class="meta-item">
+					<div class="label">日期</div>
+					<div class="value">{d.date.toISOString().slice(0, 10)}</div>
+				</div>
+				{d.codeUrl && (
+					<div class="meta-item">
+						<div class="label">代码</div>
+						<div class="value"><a href={d.codeUrl} rel="noopener">查看仓库 ↗</a></div>
+					</div>
+				)}
+				{d.demoUrl && (
+					<div class="meta-item">
+						<div class="label">演示</div>
+						<div class="value"><a href={d.demoUrl} rel="noopener">在线演示 ↗</a></div>
+					</div>
+				)}
+			</div>
+		</div>
+
+		<article class="prose">
+			<Content />
+		</article>
+
+		{d.limitations && (
+			<section class="section">
+				<div class="container">
+					<div class="topic-block">
+						<h3>已知局限</h3>
+						<p class="desc">{d.limitations}</p>
+					</div>
+				</div>
+			</section>
+		)}
+	</div>
+</Base>

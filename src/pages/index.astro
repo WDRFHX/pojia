@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { topics, topicName } from '../data/topics';
+
+const research = await getCollection('research');
+const writing = await getCollection('writing');
+
+const published = research
+	.filter((e) => e.data.status !== 'archived')
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const featured = published.filter((e) => e.data.featured).slice(0, 3);
+const latest = [...published, ...writing]
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.slice(0, 6);
+
+function statusLabel(s: string) {
+	return { ongoing: '进行中', completed: '已完成', archived: '已归档' }[s] ?? s;
+}
+---
+
+<Base
+	title="wdrfhx.dev — 研究与写作"
+	description="个人研究作品集：AI 系统、数据工程与人机交互方向的研究项目与写作。"
+>
+	<section class="hero">
+		<div class="container">
+			<div class="kicker">Research & Writing</div>
+			<h1>研究问题，留下证据。</h1>
+			<p class="lede">
+				这里是我的个人研究档案：围绕 AI 系统、数据工程与人机交互，
+				记录问题、方法、结果与局限。每个项目都尽量公开数据来源、代码与结论。
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-title">
+				<span class="index">01</span>
+				<h2>研究方向</h2>
+			</div>
+			{topics.map((t) => {
+				const items = published.filter((e) => e.data.topic === t.id);
+				const essays = writing.filter((e) => e.data.topic === t.id);
+				return (
+					<div class="topic-block">
+						<h3>{t.name}</h3>
+						<p class="desc">{t.description}</p>
+						<div class="meta">
+							<span class="badge topic">{items.length} 个项目</span>
+							<span class="badge topic">{essays.length} 篇写作</span>
+							{items[0] && (
+								<span class="badge">最近更新 {items[0].data.date.toISOString().slice(0, 10)}</span>
+							)}
+						</div>
+					</div>
+				);
+			})}
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-title">
+				<span class="index">02</span>
+				<h2>精选项目</h2>
+				<a class="more" href="/research/">全部研究 →</a>
+			</div>
+			<div class="card-grid">
+				{featured.map((e) => (
+					<a class="card" href={`/research/${e.id}/`}>
+						<h3>{e.data.title}</h3>
+						<p>{e.data.description}</p>
+						<div class="meta">
+							<span class="badge topic">{topicName(e.data.topic)}</span>
+							<span class={`badge status-${e.data.status}`}>{statusLabel(e.data.status)}</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-title">
+				<span class="index">03</span>
+				<h2>最新动态</h2>
+				<a class="more" href="/writing/">全部写作 →</a>
+			</div>
+			<div class="card-grid">
+				{latest.map((e) => (
+					<a
+						class="card"
+						href={e.collection === 'research' ? `/research/${e.id}/` : `/writing/${e.id}/`}
+					>
+						<h3>{e.data.title}</h3>
+						<p>{e.data.description}</p>
+						<div class="meta">
+							<span class="badge">{e.data.date.toISOString().slice(0, 10)}</span>
+							<span class="badge topic">{topicName(e.data.topic)}</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+</Base>

@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { topicName } from '../data/topics';
+
+const research = await getCollection('research');
+const writing = await getCollection('writing');
+
+const byTopic = new Map<string, { projects: number; essays: number }>();
+for (const e of research) {
+	const cur = byTopic.get(e.data.topic) ?? { projects: 0, essays: 0 };
+	cur.projects += 1;
+	byTopic.set(e.data.topic, cur);
+}
+for (const e of writing) {
+	const cur = byTopic.get(e.data.topic) ?? { projects: 0, essays: 0 };
+	cur.essays += 1;
+	byTopic.set(e.data.topic, cur);
+}
+---
+
+<Base
+	title="关于 — wdrfhx.dev"
+	description="关于这个网站与作者。"
+>
+	<div class="container">
+		<div class="page-head">
+			<div class="kicker">About</div>
+			<h1>关于</h1>
+			<p class="desc">这个网站是个人研究档案：记录研究问题、方法、证据与写作。</p>
+		</div>
+
+		<article class="prose">
+			<h2>这个网站是什么</h2>
+			<p>
+				wdrfhx.dev 是一个个人研究与写作作品集。这里的内容分为两类：
+				<a href="/research/">研究项目</a>记录问题、方法、数据来源与局限；
+				<a href="/writing/">写作</a>收录研究笔记、方法讨论与项目复盘。
+			</p>
+			<p>
+				网站本身也是一个实验：使用 Astro 静态生成，内容以 Markdown
+				管理，部署为纯静态文件，尽量降低维护成本。
+			</p>
+
+			<h2>研究方向</h2>
+			<ul>
+				{[...byTopic.entries()].map(([id, c]) => (
+					<li>
+						<strong>{topicName(id)}</strong>：{c.projects} 个项目，{c.essays} 篇写作
+					</li>
+				))}
+			</ul>
+
+			<h2>联系</h2>
+			<p>
+				合作、交流或勘误请通过邮件联系：
+				<a href="mailto:hi@wdrfhx.dev">hi@wdrfhx.dev</a>
+			</p>
+		</article>
+	</div>
+</Base>
