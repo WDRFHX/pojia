@@ -3,6 +3,7 @@
 以下三维模型、纹理、环境全景来自 Poly Haven，采用 CC0 1.0。
 https://polyhaven.com/license
 https://creativecommons.org/publicdomain/zero/1.0/
+preview-v1.bin 是低分辨率预览包。finish-*.bin 汇总高清素材，以减少网络请求。
 模型已简化并压缩，贴图采用 WebP，部分纹理调整了颜色、分辨率与通道。
 
 potted_plant_01.glb   Potted Plant 01   Rico Cilliers   https://polyhaven.com/a/potted_plant_01
