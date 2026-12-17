@@ -1,43 +1,13 @@
-# Astro Starter Kit: Minimal
+# 筑境 · 住宅设计工作室
 
-```sh
-npm create astro@latest -- --template minimal
-```
+[查看住宅](https://wdrfhx.dev/) · [室内漫游](https://wdrfhx.dev/#tour) · [我的设计](https://wdrfhx.dev/#edit)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+在平面图上画房间、调整尺寸、添加门窗和家具，再切换到立体图或进入室内查看。三维视图需要 WebGL 2。设计结果用于方案讨论，施工前请由专业人员复核。
 
-## 🚀 Project Structure
+主页展示公开方案。个人草稿保存在当前浏览器，换设备前请导出 JSON 备份。分享链接包含户型快照，持有链接的人可以查看和转发。
 
-Inside of your Astro project, you'll see the following folders and files:
+## 发布
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+本仓库保存网站的静态发布文件。用经过验证的新构建完整替换 `public/`，随后运行 `npm ci` 和 `npm run build`。推送到 `main` 后，GitHub Actions 将 `dist/` 自动发布到 GitHub Pages。
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[模型和材质来源](public/ASSETS.txt) · [第三方软件许可](public/THIRD-PARTY-LICENSES.txt)

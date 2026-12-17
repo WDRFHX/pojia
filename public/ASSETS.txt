@@ -1,0 +1,32 @@
+筑境 · 素材来源与许可
+
+以下三维模型、纹理、环境全景来自 Poly Haven，采用 CC0 1.0。
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+模型已简化并压缩，贴图采用 WebP，部分纹理调整了颜色、分辨率与通道。
+
+potted_plant_01.glb   Potted Plant 01   Rico Cilliers   https://polyhaven.com/a/potted_plant_01
+potted_plant_02.glb   Potted Plant 02   Rico Cilliers   https://polyhaven.com/a/potted_plant_02
+potted_plant_04.glb   Potted Plant 04   James Ray Cock   https://polyhaven.com/a/potted_plant_04
+modern_arm_chair_01.glb   Modern Arm Chair 01   Vibrant Nordic   https://polyhaven.com/a/modern_arm_chair_01
+mid_century_lounge_chair.glb   Mid Century Lounge Chair   Kuutti Siitonen   https://polyhaven.com/a/mid_century_lounge_chair
+wooden_cutting_board.glb   Wooden Cutting Board   Kuutti Siitonen   https://polyhaven.com/a/wooden_cutting_board
+parquet   Laminate Floor 02   Dario Barresi, Charlotte Baglioni   https://polyhaven.com/a/laminate_floor_02
+chevron   Herringbone Parquet   Jenelle van Heerden, Sergej Majboroda   https://polyhaven.com/a/herringbone_parquet
+oiled   Wood Floor   Dimitrios Savva   https://polyhaven.com/a/wood_floor
+grain   Oak Veneer 01   Jenelle van Heerden   https://polyhaven.com/a/oak_veneer_01
+linen   Rough Linen   colormass, Rico Cilliers   https://polyhaven.com/a/rough_linen
+carpet   Terry Cloth   colormass, Rico Cilliers   https://polyhaven.com/a/terry_cloth
+hide   Brown Leather   Rob Tuytel   https://polyhaven.com/a/brown_leather
+lime   Plastered Wall 04   Rob Tuytel   https://polyhaven.com/a/plastered_wall_04
+tile   Marble 01   Rob Tuytel   https://polyhaven.com/a/marble_01
+view   Ninomaru Teien   Greg Zaal   https://polyhaven.com/a/ninomaru_teien
+
+以下石材贴图来自 ambientCG，采用 CC0 1.0。
+https://docs.ambientcg.com/license/
+
+carrara   https://ambientcg.com/view?id=Marble019
+nero   https://ambientcg.com/view?id=Marble016
+travertine   https://ambientcg.com/view?id=Travertine001
+
+ridges、study 为本项目程序绘制的装饰画。circle 和 rect 为程序生成的接触阴影。

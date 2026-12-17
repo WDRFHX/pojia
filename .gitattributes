@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the tested production build.
+public/** -text
