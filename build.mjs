@@ -3,7 +3,7 @@ import { cp, readFile, rm, stat } from "node:fs/promises";
 const source = new URL("./public/", import.meta.url);
 const output = new URL("./dist/", import.meta.url);
 const html = await readFile(new URL("index.html", source), "utf8");
-const files = new Set(["404.html", "home-preview.jpg", "model-preview.webp", "ASSETS.txt", "THIRD-PARTY-LICENSES.txt"]);
+const files = new Set(["404.html", "home-preview.jpg", "model-preview.webp", "entry-preview.webp", "ASSETS.txt", "THIRD-PARTY-LICENSES.txt"]);
 for (const [, path] of html.matchAll(/(?:src|href)="\/([^"]+)"/g)) {
   files.add(path);
 }
