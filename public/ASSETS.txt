@@ -16,6 +16,10 @@ chevron   Herringbone Parquet   Jenelle van Heerden, Sergej Majboroda   https://
 oiled   Wood Floor   Dimitrios Savva   https://polyhaven.com/a/wood_floor
 grain   Oak Veneer 01   Jenelle van Heerden   https://polyhaven.com/a/oak_veneer_01
 linen   Rough Linen   colormass, Rico Cilliers   https://polyhaven.com/a/rough_linen
+wool   Poly Wool Herringbone   colormass, Rico Cilliers   https://polyhaven.com/a/poly_wool_herringbone
+waffle   Waffle Pique Cotton   colormass, Rico Cilliers   https://polyhaven.com/a/waffle_pique_cotton
+check   Wool Boucle   colormass, Rico Cilliers   https://polyhaven.com/a/wool_boucle
+walnut   American Walnut Veneer   Jenelle van Heerden   https://polyhaven.com/a/american_walnut_veneer
 carpet   Terry Cloth   colormass, Rico Cilliers   https://polyhaven.com/a/terry_cloth
 hide   Brown Leather   Rob Tuytel   https://polyhaven.com/a/brown_leather
 lime   Plastered Wall 04   Rob Tuytel   https://polyhaven.com/a/plastered_wall_04
@@ -29,4 +33,4 @@ carrara   https://ambientcg.com/view?id=Marble019
 nero   https://ambientcg.com/view?id=Marble016
 travertine   https://ambientcg.com/view?id=Travertine001
 
-ridges、study 为本项目程序绘制的装饰画。circle 和 rect 为程序生成的接触阴影。
+ridges、study 为本项目程序绘制的装饰画。kilim 为程序绘制的编织地毯。circle 和 rect 为程序生成的接触阴影。
